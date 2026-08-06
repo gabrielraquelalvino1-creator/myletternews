@@ -1,0 +1,6 @@
+{
+  "name": "Newsletter Missionária",
+  "description": "Plataforma profissional para missionários gerarem relatórios e informativos editoriais em PDF, Instagram Carrossel, Stories, WhatsApp e Banners com persistência completa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

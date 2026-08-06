@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "Report": {
+      "title": "Missionary Report",
+      "description": "Monthly missionary newsletter report containing text, photos, and settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "missionaryName": { "type": "string" },
+        "location": { "type": "string" },
+        "month": { "type": "string" },
+        "year": { "type": "string" },
+        "templateId": { "type": "string" },
+        "overview": { "type": "string" },
+        "evangelismText": { "type": "string" },
+        "discipleshipText": { "type": "string" },
+        "childrenMinistryText": { "type": "string" },
+        "testimoniesText": { "type": "string" },
+        "prayerRequests": { "type": "string" },
+        "gratitudeList": { "type": "string" },
+        "nextChallenges": { "type": "string" },
+        "pixKey": { "type": "string" },
+        "pixName": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "socialInstagram": { "type": "string" },
+        "primaryColor": { "type": "string" },
+        "secondaryColor": { "type": "string" },
+        "fontFamily": { "type": "string" },
+        "photos": { "type": "array" },
+        "stats": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "isDraft": { "type": "boolean" }
+      },
+      "required": ["userId", "title", "month", "year"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User branding settings and defaults",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "defaultMissionaryName": { "type": "string" },
+        "defaultLocation": { "type": "string" },
+        "defaultPixKey": { "type": "string" },
+        "defaultPixName": { "type": "string" },
+        "defaultContactEmail": { "type": "string" },
+        "defaultContactPhone": { "type": "string" },
+        "defaultSocialInstagram": { "type": "string" },
+        "defaultPrimaryColor": { "type": "string" },
+        "defaultSecondaryColor": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user settings and branding"
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User's missionary newsletter reports"
+    }
+  }
+}
